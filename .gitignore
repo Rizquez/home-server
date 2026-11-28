@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+._*
+__MACOSX/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Persistent data and backups
+*.bak
+*.tmp
+*.log
+
+# Compressed files
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Temporary files
+tmp/
+temp/

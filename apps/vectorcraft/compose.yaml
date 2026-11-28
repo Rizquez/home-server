@@ -1,0 +1,26 @@
+name: peka-vectorcraft
+
+services:
+  vectorcraft:
+    build:
+      context: .
+      args:
+        VECTORCRAFT_VERSION: "0.24.1"
+    image: peka/vectorcraft-web:0.24.1
+    container_name: peka-vectorcraft
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8765:80"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
