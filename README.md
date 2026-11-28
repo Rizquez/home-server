@@ -18,6 +18,9 @@ In this repository:
 
 ```bash
 home-server/
+├── .github/
+│   ├── workflows/...
+│   └── CODEOWNERS
 ├── apps/
 │   ├── photocraft/...
 │   └── vectorcraft/...
