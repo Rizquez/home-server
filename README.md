@@ -17,7 +17,7 @@ On the server:
 In this repository:
 
 ```bash
-peka-server/
+home-server/
 ├── apps/
 │   ├── photocraft/...
 │   └── vectorcraft/...
