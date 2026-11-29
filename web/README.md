@@ -32,10 +32,10 @@ make run   # npm run dev
 
 ### Other available commands
 
-| npm command | make command | Description |
-| --- | --- | --- |
-| `npm run build` | `make build` | Check TypeScript and build the production version |
-| `npm run preview` | `make preview` | Preview the production build |
-| `npm run lint` | `make lint` | Run ESLint |
-| `npm run format` | `make format` | Format the code with Prettier |
-| `npm run format:check` | `make format-check` | Check the format without modifying the files |
+| npm command            | make command        | Description                                       |
+| ---------------------- | ------------------- | ------------------------------------------------- |
+| `npm run build`        | `make build`        | Check TypeScript and build the production version |
+| `npm run preview`      | `make preview`      | Preview the production build                      |
+| `npm run lint`         | `make lint`         | Run ESLint                                        |
+| `npm run format`       | `make format`       | Format the code with Prettier                     |
+| `npm run format:check` | `make format-check` | Check the format without modifying the files      |
