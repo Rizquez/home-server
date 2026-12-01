@@ -22,11 +22,13 @@ home-server/
 │   ├── workflows/...
 │   └── CODEOWNERS
 ├── apps/
+│   ├── household-economics/...
 │   ├── photocraft/...
 │   └── vectorcraft/...
 ├── scripts/
 │   ├── clean-macos.sh
 │   └── README.md
+├── web/...                     # web portal built using React
 ├── .gitignore
 ├── LICENSE
 └── README.md

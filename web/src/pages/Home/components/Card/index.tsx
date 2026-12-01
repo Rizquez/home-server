@@ -2,7 +2,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import type { CardProps } from "./interfaces";
 
-export default function Cards({ app }: CardProps) {
+export default function Card({ app }: CardProps) {
   return (
     <a
       href={app.url}
