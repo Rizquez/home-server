@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
-import Cards from "./components/Cards";
+import Card from "./components/Card";
 import { applications } from "./constants";
 
 export default function Home() {
@@ -52,7 +52,7 @@ export default function Home() {
           {filteredApps.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {filteredApps.map((app) => (
-                <Cards key={app.id} app={app} />
+                <Card key={app.id} app={app} />
               ))}
             </div>
           ) : (
