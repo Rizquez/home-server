@@ -7,33 +7,111 @@ Deployment of Household economics **v1.x.x** using Docker.
 
 ## Deployment
 
-Place the configuration files in `/srv/peka/apps/household-economics` and run:
+Place the configuration files in `/srv/peka/apps/household-economics` and clone the application:
 
 ```bash
 git clone https://github.com/Rizquez/household-economics.git source
 ```
 
-Create the `.env` file in this directory **only on the server** (for example, by transferring it from your computer). You must define `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, and the existing Clerk and EmailJS variables. Compose creates `POSTGRES_URI` from the PostgreSQL variables and sets `ENVIRONMENT=SERVER`; you do not need to duplicate these in `.env`.
+Create three environment files in this directory **only on the server**:
 
-Use a locally generated hexadecimal password that does not contain any characters that require URI encoding in PostgreSQL:
+- `.env`: Defines `POSTGRES_DB`, `POSTGRES_USER` and `POSTGRES_PASSWORD` for PostgreSQL administration and Docker Compose variable interpolation.
+- `.env.backend`: Defines `POSTGRES_URI` using the restricted `household_economics_app` role, alongside the required Clerk, EmailJS and trusted proxy settings.
+- `.env.migrate`: Defines `POSTGRES_URI` using the administrative `household_economics` role for Alembic migrations.
+
+Generate separate passwords for the administrative and application roles:
 
 ```bash
 openssl rand -hex 24
 ```
 
-Restrict access to the file:
+> [!IMPORTANT]
+> Keep environment files out of version control and restrict their permissions to `600`.
+>
+> The backend receives `ENVIRONMENT=SERVER` from Docker Compose.
+>
+> The `.dockerignore` file must be placed inside the `source/` directory.
 
 ```bash
-chmod 600 .env
+chmod 600 .env .env.backend .env.migrate
 ```
 
-Initial installation (empty base):
+### Initial installation
+
+Validate the configuration and start PostgreSQL:
 
 ```bash
 sudo docker compose config --quiet
 sudo docker compose build backend
 sudo docker compose up -d --wait postgres
-sudo docker compose run --rm --no-deps --workdir /app/database backend alembic upgrade head
+```
+
+Create the restricted PostgreSQL role:
+
+```bash
+sudo docker compose exec postgres psql -U household_economics -d household_economics
+```
+
+Execute in `psql`:
+
+```sql
+CREATE ROLE household_economics_app
+WITH LOGIN
+NOSUPERUSER
+NOCREATEDB
+NOCREATEROLE
+NOREPLICATION
+NOBYPASSRLS;
+```
+
+Set its password interactively:
+
+```text
+\password household_economics_app
+```
+
+Grant access to existing application objects and configure privileges for future migrations:
+
+```sql
+GRANT CONNECT ON DATABASE household_economics
+TO household_economics_app;
+
+GRANT USAGE ON SCHEMA public
+TO household_economics_app;
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON ALL TABLES IN SCHEMA public
+TO household_economics_app;
+
+GRANT USAGE, SELECT
+ON ALL SEQUENCES IN SCHEMA public
+TO household_economics_app;
+
+ALTER DEFAULT PRIVILEGES
+FOR ROLE household_economics
+IN SCHEMA public
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON TABLES TO household_economics_app;
+
+ALTER DEFAULT PRIVILEGES
+FOR ROLE household_economics
+IN SCHEMA public
+GRANT USAGE, SELECT
+ON SEQUENCES TO household_economics_app;
+```
+
+Exit PostgreSQL:
+
+```text
+\q
+```
+
+Ensure `.env.backend` contains the restricted role's credentials and `.env.migrate` contains the administrative connection.
+
+Apply migrations and start the backend:
+
+```bash
+sudo docker compose run --rm migrate alembic upgrade head
 sudo docker compose up -d backend
 sudo docker compose ps
 curl -i http://127.0.0.1:8080/
@@ -44,17 +122,26 @@ curl -i http://127.0.0.1:8080/
 
 ## Update
 
-Update the code in `source/`, rebuild the image, run any pending migrations, and then recreate the backend. 
+Update the application code in `source/`, rebuild the image, apply pending migrations and recreate the backend:
+
+```bash
+sudo docker compose build backend
+sudo docker compose run --rm migrate alembic upgrade head
+sudo docker compose up -d --no-deps backend
+sudo docker compose ps
+```
 
 > [!IMPORTANT]
-> Do not run concurrent migrations. 
+> Do not run concurrent migrations.
 
 > [!WARNING]
 > Do not use `docker compose down -v`, because it deletes the persistent data.
 
 ## Access
 
-FastAPI listens on `127.0.0.1:8080` on the host, and PostgreSQL does not listen on any ports. The API will be made publicly accessible via Cloudflare Tunnel.
+FastAPI is exposed on `127.0.0.1:8080` and PostgreSQL on `127.0.0.1:5433`, both bound exclusively to the server's loopback interface.
+
+The API is made publicly accessible through Cloudflare Tunnel. PostgreSQL is not exposed directly to external networks.
 
 > [!IMPORTANT]
 > Do not configure Funnel or open any ports on the router.

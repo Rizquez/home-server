@@ -19,6 +19,17 @@ services:
       retries: 10
       start_period: 10s
 
+  migrate:
+    image: peka/household-economics-backend:local
+    profiles:
+      - maintenance
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env.migrate
+    working_dir: /app/database
+
   backend:
     build:
       context: ./source
@@ -29,10 +40,9 @@ services:
       postgres:
         condition: service_healthy
     env_file:
-      - .env
+      - .env.backend
     environment:
       ENVIRONMENT: SERVER
-      POSTGRES_URI: postgresql://${POSTGRES_USER:?Define POSTGRES_USER}:${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?Define POSTGRES_DB}
     ports:
       - "127.0.0.1:8080:8080"
     healthcheck:
