@@ -1,4 +1,4 @@
-FROM alpine:3.22 AS assets
+FROM alpine:3.23 AS assets
 ARG PHOTOCRAFT_VERSION=0.23.1
 RUN apk add --no-cache ca-certificates curl unzip
 RUN set -eux; \
@@ -14,6 +14,6 @@ RUN set -eux; \
     test -f /site/app/photocraft-web.js; \
     test -f /site/app/parts.txt
 
-FROM nginx:1.28-alpine
+FROM nginx:stable-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=assets /site/ /usr/share/nginx/html/

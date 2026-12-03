@@ -1,4 +1,4 @@
-FROM alpine:3.22 AS assets
+FROM alpine:3.23 AS assets
 ARG VECTORCRAFT_VERSION=0.24.1
 RUN apk add --no-cache ca-certificates curl unzip
 RUN set -eux; \
@@ -11,6 +11,6 @@ RUN set -eux; \
     test -f "/tmp/unpacked/vectorcraft-web-${VECTORCRAFT_VERSION}/index.html"; \
     cp -a "/tmp/unpacked/vectorcraft-web-${VECTORCRAFT_VERSION}/." /site/
 
-FROM nginx:1.28-alpine
+FROM nginx:stable-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=assets /site/ /usr/share/nginx/html/
