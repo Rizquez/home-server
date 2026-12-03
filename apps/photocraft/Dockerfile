@@ -5,6 +5,7 @@ RUN set -eux; \
     curl --fail --location --retry 3 \
       "https://github.com/storytold/photocraft/releases/download/v${PHOTOCRAFT_VERSION}/photocraft-web-${PHOTOCRAFT_VERSION}.zip" \
       -o /tmp/photocraft.zip; \
+      echo '3a498eb517bca6cec89f9c6b1fc6448269a05428c8a3a4637c16817da157f03c  /tmp/photocraft.zip' | sha256sum -c -; \
     mkdir -p /tmp/unpacked /site; \
     unzip -q /tmp/photocraft.zip -d /tmp/unpacked; \
     test -f "/tmp/unpacked/photocraft-web-${PHOTOCRAFT_VERSION}/index.html"; \
