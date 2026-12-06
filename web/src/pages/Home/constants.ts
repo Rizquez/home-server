@@ -5,7 +5,7 @@ import {
   faLock,
   faWallet,
 } from "@fortawesome/free-solid-svg-icons";
-import type { AppData } from "./components/Card/interfaces";
+import type { AppData } from "../../components/Card/interfaces";
 
 export const applications: AppData[] = [
   {
