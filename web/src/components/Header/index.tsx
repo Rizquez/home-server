@@ -1,11 +1,13 @@
 import { faServer } from "@fortawesome/free-solid-svg-icons";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Link } from "react-router";
+import { paths } from "@/routes/paths";
 
 export default function Header() {
   return (
     <header className="flex h-20 items-center justify-between border-b border-border">
-      <div className="flex items-center gap-3">
+      <Link to={paths.home.href} className="flex items-center gap-3">
         <span className="grid size-11 place-items-center rounded-xl bg-primary text-3xl text-background">
           <FontAwesomeIcon icon={faServer} />
         </span>
@@ -16,13 +18,12 @@ export default function Header() {
             / One place, all apps
           </span>
         </span>
-      </div>
+      </Link>
 
       <a
         href="https://github.com/Rizquez/home-server"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Ver repositorio en GitHub"
         title="GitHub"
         className="text-2xl text-muted transition-colors hover:text-primary"
       >
