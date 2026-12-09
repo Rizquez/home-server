@@ -263,19 +263,20 @@ export default function Privacy() {
           <p>
             Infrastructure and communication providers operate internationally
             and may process personal data outside the European Economic Area
-            (EEA).
+            (EEA), including in the United States.
           </p>
 
           <p>
-            Where the GDPR applies, international transfers must comply with the
-            requirements of Chapter V of the GDPR, including applicable adequacy
-            decisions or appropriate safeguards.
+            Cloudflare, Google and Netlify describe the EU-US Data Privacy
+            Framework among their international data transfer mechanisms.
+            Transfers covered by an applicable certification may rely on the
+            corresponding European Commission adequacy decision.
           </p>
 
           <p>
-            Further information about international data processing and the
-            transfer mechanisms described by each provider is available in their
-            respective privacy policies and contractual documentation.
+            Where the GDPR applies and an adequacy decision does not cover the
+            transfer, other applicable safeguards are required, such as the
+            European Commission's Standard Contractual Clauses.
           </p>
 
           <p>
@@ -304,6 +305,13 @@ export default function Privacy() {
             Technical traffic and security information is retained within the
             infrastructure providers' systems according to the retention periods
             applicable to their respective services.
+          </p>
+
+          <p>
+            Cloudflare documents retention periods of at least 31 days for
+            certain HTTP analytics datasets and 31 days for certain security
+            analytics and event datasets. These periods do not necessarily apply
+            to all technical information processed by Cloudflare.
           </p>
 
           <p>
@@ -353,8 +361,9 @@ export default function Privacy() {
           </h2>
 
           <p>
-            Home server does not intentionally create its own cookies or use
-            local storage or session storage.
+            Home server does not intentionally create its own cookies. Browser
+            storage may be used for navigation functionality, such as restoring
+            the scroll position.
           </p>
 
           <p>
