@@ -19,7 +19,7 @@ export default function Privacy() {
         </h1>
 
         <p className="mt-3 text-sm text-muted-secondary">
-          Last updated: December 6, 2026
+          Last updated: December 17, 2026
         </p>
       </div>
 
@@ -63,9 +63,7 @@ export default function Privacy() {
           </p>
 
           <div className="rounded-xl border border-border bg-surface-secondary p-5">
-            <p className="font-medium text-foreground">
-              Pedro Jose Rizquez Alicano
-            </p>
+            <p className="font-medium text-foreground">Pedro Rizquez</p>
 
             <p>Spain</p>
 
@@ -243,8 +241,9 @@ export default function Privacy() {
           </p>
 
           <p>
-            Access to the website's administration panels and privacy-related
-            email communications is restricted to the website operator.
+            Access to the website&apos;s administration panels and
+            privacy-related email communications is restricted to the website
+            operator.
           </p>
 
           <p>
@@ -276,7 +275,7 @@ export default function Privacy() {
           <p>
             Where the GDPR applies and an adequacy decision does not cover the
             transfer, other applicable safeguards are required, such as the
-            European Commission's Standard Contractual Clauses.
+            European Commission&apos;s Standard Contractual Clauses.
           </p>
 
           <p>
@@ -303,8 +302,8 @@ export default function Privacy() {
 
           <p>
             Technical traffic and security information is retained within the
-            infrastructure providers' systems according to the retention periods
-            applicable to their respective services.
+            infrastructure providers&apos; systems according to the retention
+            periods applicable to their respective services.
           </p>
 
           <p>
@@ -387,7 +386,8 @@ export default function Privacy() {
 
           <p>
             Further information about the purpose, behaviour and duration of
-            these cookies is available in Cloudflare's official documentation.
+            these cookies is available in Cloudflare&apos;s official
+            documentation:
           </p>
 
           <a
@@ -400,97 +400,19 @@ export default function Privacy() {
           </a>
 
           <h3 className="pt-2 font-bold text-foreground">
-            Cookies from related applications
-          </h3>
-
-          <p>
-            Other applications hosted under pekafamily.com may use
-            authentication cookies provided by Clerk.
-          </p>
-
-          <p>
-            Due to their domain scope, cookies associated with those
-            applications may be included in HTTP requests made to this website
-            after visiting or authenticating with those applications.
-          </p>
-
-          <p>Cookies observed in this context include:</p>
-
-          <ul className="list-disc space-y-2 pl-5">
-            <li>
-              <span className="font-medium text-foreground">__client_uat:</span>{" "}
-              Used by Clerk to help determine the state and validity of an
-              authentication session.
-            </li>
-
-            <li>
-              <span className="font-medium text-foreground">
-                __client_uat variants:
-              </span>{" "}
-              Additional cookies associated with Clerk's authentication
-              infrastructure.
-            </li>
-
-            <li>
-              <span className="font-medium text-foreground">
-                __clerk_handshake:
-              </span>{" "}
-              A non-persistent cookie used in Clerk's internal authentication
-              handshake process.
-            </li>
-          </ul>
-
-          <p>
-            Home server does not create or use these cookies for authentication,
-            personalisation or tracking. Their presence results from the
-            authentication configuration and cookie domain scope of the related
-            applications.
-          </p>
-
-          <p>
-            These cookies may nevertheless be transmitted to the infrastructure
-            serving this website as part of incoming HTTP requests.
-          </p>
-
-          <p>
-            Further information about authentication cookies and their
-            processing is available in Clerk's documentation and privacy policy.
-          </p>
-
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="https://clerk.com/docs"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              Clerk documentation
-            </a>
-
-            <a
-              href="https://clerk.com/legal/privacy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              Clerk privacy policy
-            </a>
-          </div>
-
-          <h3 className="pt-2 font-bold text-foreground">
             Network error reporting
           </h3>
 
           <p>
-            Cloudflare's Network Error Logging (NEL) mechanism may instruct
+            Cloudflare&apos;s Network Error Logging (NEL) mechanism may instruct
             compatible browsers to report network errors to Cloudflare for
             diagnostic and reliability purposes.
           </p>
 
           <p>
             This mechanism is used for technical diagnostics rather than
-            advertising or marketing. It is distinct from the website's use of
-            cookies, local storage and session storage.
+            advertising or marketing. It is distinct from the website&apos;s use
+            of cookies, local storage and session storage.
           </p>
 
           <h3 className="pt-2 font-bold text-foreground">Managing cookies</h3>
@@ -600,7 +522,7 @@ export default function Privacy() {
           <p>
             You also have the right to lodge a complaint with a competent data
             protection supervisory authority, including the Spanish Data
-            Protection Agency (AEPD).
+            Protection Agency (AEPD):
           </p>
 
           <a
