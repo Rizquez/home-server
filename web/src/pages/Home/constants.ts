@@ -1,5 +1,4 @@
 import {
-  faCubes,
   faDrawPolygon,
   faGlobe,
   faImage,
@@ -9,17 +8,6 @@ import {
 import type { AppData } from "../../components/Card/interfaces";
 
 export const applications: AppData[] = [
-  {
-    id: "isolane",
-    name: "Isolane",
-    description: "Turn complex ideas into clear isometric diagrams",
-    category: "Design",
-    url: "https://isolane.pekafamily.com/",
-    image: faCubes,
-    background: "bg-card-sky",
-    access: "Public access",
-    icon: faGlobe,
-  },
   {
     id: "household-economics",
     name: "Household Economics",
